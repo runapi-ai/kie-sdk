@@ -1,0 +1,87 @@
+package ai.runapi.kie.types;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** Parameters for upscale image operations. */
+public final class UpscaleImageParams {
+  private final String model;
+  private final String sourceImageUrl;
+  private final String upscaleFactor;
+  private final String callbackUrl;
+
+  private UpscaleImageParams(Builder builder) {
+    this.model = builder.model;
+    this.sourceImageUrl = builder.sourceImageUrl;
+    this.upscaleFactor = builder.upscaleFactor;
+    this.callbackUrl = builder.callbackUrl;
+  }
+
+  /** Creates a new UpscaleImageParams builder. */
+  public static Builder builder() {
+    return new Builder();
+  }
+
+  /** Returns the RunAPI action key for this request. */
+  public String action() {
+    return "kie/upscale-image";
+  }
+
+  /** Converts these parameters to the JSON request body shape. */
+  public Map<String, Object> toMap() {
+    Map<String, Object> raw = new LinkedHashMap<String, Object>();
+    raw.put("model", KieParamUtils.wireValue(model));
+    raw.put("source_image_url", KieParamUtils.wireValue(sourceImageUrl));
+    raw.put("upscale_factor", KieParamUtils.wireValue(upscaleFactor));
+    raw.put("callback_url", KieParamUtils.wireValue(callbackUrl));
+    return KieParamUtils.compact(raw);
+  }
+
+
+
+  /** Builder for {@link UpscaleImageParams}. */
+  public static final class Builder {
+    private String model;
+    private String sourceImageUrl;
+    private String upscaleFactor;
+    private String callbackUrl;
+
+    private Builder() {}
+
+    /** Sets the model slug using a typed model value. */
+    public Builder model(UpscaleImageModel value) {
+      this.model = java.util.Objects.requireNonNull(value, "model").value();
+      return this;
+    }
+
+    /** Sets the model slug using a string value. */
+    public Builder model(String value) {
+      this.model = value;
+      return this;
+    }
+
+
+    /** Sets the source image URL. */
+    public Builder sourceImageUrl(String value) {
+      this.sourceImageUrl = value;
+      return this;
+    }
+
+    /** Sets the upscale factor. */
+    public Builder upscaleFactor(String value) {
+      this.upscaleFactor = value;
+      return this;
+    }
+
+    /** Sets the webhook URL for task completion notifications. */
+    public Builder callbackUrl(String value) {
+      this.callbackUrl = value;
+      return this;
+    }
+
+    /** Builds immutable upscale image parameters. */
+    public UpscaleImageParams build() {
+      return new UpscaleImageParams(this);
+    }
+  }
+}
